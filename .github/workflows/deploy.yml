@@ -18,13 +18,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: 'npm'
-          # Bọc nháy kép để xử lý khoảng trắng chuẩn chỉ
-          cache-dependency-path: "Foodway - Healthy Menu Selection/frontend/package.json"
 
       - name: Install and Build Frontend
         run: |
-          cd "Foodway - Healthy Menu Selection/frontend"
+          cd *"Healthy Menu Selection"/frontend
           npm install
           npm run build
 
