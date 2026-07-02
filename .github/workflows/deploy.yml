@@ -19,14 +19,27 @@ jobs:
         with:
           node-version: 20
 
-      - name: Install and Build Frontend
+      - name: Install Dependencies
+        run: npm install
+        working-directory: 'Foodway - Healthy Menu Selection/frontend'
+
+      - name: Build Frontend
+        env:
+          CI: false
         run: |
-          cd 'Foodway - Healthy Menu Selection/frontend'
-          npm install
           npm run build
+          # 🔥 CHIÊU ĐỘC: Tự động check và copy cọc file đã build ra thư mục gốc ngoài cùng
+          if [ -d "dist" ]; then
+            cp -r dist ../../dist_clean
+          elif [ -d "build" ]; then
+            cp -r build ../../dist_clean
+          else
+            echo "❌ Không tìm thấy thư mục dist hoặc build!" && exit 1
+          fi
+        working-directory: 'Foodway - Healthy Menu Selection/frontend'
 
       - name: Deploy to GitHub Pages Branch
         uses: JamesIves/github-pages-deploy-action@v4
         with:
-          folder: 'Foodway - Healthy Menu Selection/frontend/dist'
+          folder: dist_clean # 😎 Đường dẫn siêu sạch, không dấu cách, rsync thích mê!
           branch: gh-pages
