@@ -21,12 +21,12 @@ jobs:
 
       - name: Install and Build Frontend
         run: |
-          cd *"Healthy Menu Selection"/frontend
+          cd 'Foodway - Healthy Menu Selection/frontend'
           npm install
           npm run build
 
       - name: Deploy to GitHub Pages Branch
         uses: JamesIves/github-pages-deploy-action@v4
         with:
-          folder: "Foodway - Healthy Menu Selection/frontend/dist"
+          folder: 'Foodway - Healthy Menu Selection/frontend/dist'
           branch: gh-pages
